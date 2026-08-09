@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f8fb" />
+  <meta name="description" content="Auto Restore by Seek&Scale" />
+  <title>Auto Restore by Seek&Scale</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="back-button hidden" id="backButton" aria-label="Back">Back</button>
+      <button class="wordmark" id="brandHome" aria-label="Auto Restore home">
+        <b>Auto Restore</b>
+        <small>by Seek&amp;Scale</small>
+      </button>
+      <button class="setup-button hidden" id="settingsButton">Setup</button>
+    </div>
+  </header>
+
+  <main id="app" class="app-shell" aria-live="polite"></main>
+
+  <nav class="bottom-nav" id="publicNav" aria-label="Primary">
+    <button class="nav-item active" id="navRequest">Request</button>
+    <button class="nav-item" id="navQuotes">Recent</button>
+  </nav>
+
+  <div class="sheet-backdrop hidden" id="sheetBackdrop"></div>
+  <aside class="bottom-sheet hidden" id="settingsSheet" aria-label="Demo settings">
+    <div class="sheet-handle"></div>
+    <div class="eyebrow">Pilot setup</div>
+    <h2>Connect the backend</h2>
+    <p class="muted">Paste the deployed Google Apps Script Web App URL. For advisor testing, put this URL in <code>config.js</code> so nobody has to configure their phone.</p>
+    <label class="field-label" for="endpointInput">Apps Script URL</label>
+    <input class="input" id="endpointInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+    <div class="sheet-actions">
+      <button class="secondary-button" id="clearEndpoint">Demo mode</button>
+      <button class="primary-button" id="saveEndpoint">Save</button>
+    </div>
+  </aside>
+
+  <iframe name="mutationFrame" id="mutationFrame" class="hidden-frame" title="Background submission"></iframe>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
